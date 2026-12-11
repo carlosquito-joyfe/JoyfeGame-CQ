@@ -1,0 +1,7 @@
+# Herramienta interna de seguimiento (NO subir a la entrega final)
+GUIA_IA_JOYFEGAME.md
+
+# Archivos temporales y del sistema
+.DS_Store
+Thumbs.db
+*.log
