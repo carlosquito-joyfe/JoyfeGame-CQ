@@ -7,7 +7,7 @@ JoyfeGame es un sistema de videojuego on-chain desplegado en Ethereum Sepolia. E
 
 # Punto 2: Cómo se comunican los contratos entre si
 
-El jugador juega casi siempre con JoyfeGame, la única vez que toca JoyfeToken es justo antes de comprar un objeto, para darle permiso al juego de comprar las monedas. JoyfeGame habla con JoyfeWhiteList para ver si ese usuario está permitido o si hay algún tipo de restriccion o baneo. Y JoyfeGame hbala con JoyfeToken para dar o cobrar monedas, dependiendo de la accion que realices al jugar.
+El jugador juega casi siempre con JoyfeGame, la única vez que toca JoyfeToken es justo antes de comprar un objeto, para darle permiso al juego de cobrar las monedas. JoyfeGame habla con JoyfeWhiteList para ver si ese usuario está permitido o si hay algún tipo de restriccion o baneo. Y JoyfeGame hbala con JoyfeToken para dar o cobrar monedas, dependiendo de la accion que realices al jugar.
 
 # Punto 3: Orden de despliegue y autorizaciones obligatorias
 
@@ -18,9 +18,9 @@ Orden en que los desplegamos en Sepolia:
 
 Cuando desplegamos JoyfeGame, hay que autorizar un permiso en JoyfeToken (setMinter) para poder crear los tokens, y otro en JoyfeWhiteList (setGameContract) para poder permitir y banear jugadores
 
-# Punto 4: Cómo Como funciona la retirada automatica de ETH 100%
+# Punto 4: Cómo funciona la retirada automatica de ETH 100%
 
-Un contrato no puede activarse solo cada cierto tiempo, por ello cada vez que entra ETH al juego, el contrato revisa cuanto dinero tiene acumulado. Si el saldo llega o supera el tope, manda todo el ETH al dueño de esa misma transacción (con el .call) y deja constancia de ello con EthWithdrawn. El límite lo pusimos al desplegar el contarto.
+Un contrato no puede activarse solo cada cierto tiempo, por ello cada vez que entra ETH al juego, el contrato revisa cuanto dinero tiene acumulado. Si el saldo llega o supera el tope, manda todo el ETH al dueño de esa misma transacción (con el .call) y deja constancia de ello con EthWithdrawn. El límite lo pusimos al desplegar el contarto. En Sepolia el umbral es 0.001 ETH y en producción sería 10 ETH
 
 # Punto 5: Funcionalidad libre
 
